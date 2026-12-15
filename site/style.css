@@ -86,3 +86,13 @@ ul.skills li {
 }
 ul.skills li:hover { background: #38bdf8; color: #070b14; transform: scale(1.06); box-shadow: 0 0 14px rgba(56,189,248,0.5); }
 footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.9rem; border-top: 1px solid rgba(51, 65, 85, 0.35); margin-top: auto; }
+
+/* Glowing Card Canvas Layer */
+.hero, .card { position: relative; overflow: hidden; }
+.card-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: 0.45;
+}
+.hero > *:not(.card-canvas), .card > *:not(.card-canvas) {
+  position: relative; z-index: 1;
+}

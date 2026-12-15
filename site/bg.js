@@ -118,3 +118,37 @@ document.querySelectorAll('.art-canvas').forEach((c) => {
   }
   drawCardMesh();
 });
+
+// Auto-inject glowing cyber-mesh into .hero and .card boxes on Home, Experience, and Contact
+document.querySelectorAll('.hero, .card:not(.proj-card)').forEach((box, idx) => {
+  const c = document.createElement('canvas');
+  c.className = 'card-canvas';
+  box.prepend(c);
+  const ctx = c.getContext('2d');
+  c.width = 800; c.height = 300;
+  const palette = ['#38bdf8', '#a855f7', '#2dd4bf', '#62d84e'];
+  const color = palette[idx % palette.length];
+  const nodes = Array.from({length: 24}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    vx: (Math.random() - 0.5) * 0.75, vy: (Math.random() - 0.5) * 0.75
+  }));
+  function drawBoxMesh() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    nodes.forEach((n, i) => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > c.width) n.vx *= -1;
+      if (n.y < 0 || n.y > c.height) n.vy *= -1;
+      ctx.beginPath(); ctx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
+        if (d < 120) {
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 120; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+    });
+    requestAnimationFrame(drawBoxMesh);
+  }
+  drawBoxMesh();
+});
