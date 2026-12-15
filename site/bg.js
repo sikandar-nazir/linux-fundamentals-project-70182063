@@ -223,3 +223,8 @@ function animateCursorWeb() {
   requestAnimationFrame(animateCursorWeb);
 }
 animateCursorWeb();
+
+window.addEventListener('mousemove', (e) => {
+  const globalHue = Math.round(((e.clientX / window.innerWidth) * 180 + (e.clientY / window.innerHeight) * 140 + 170) % 360);
+  document.documentElement.style.setProperty('--hue', globalHue);
+});

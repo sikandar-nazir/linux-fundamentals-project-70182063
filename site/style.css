@@ -115,3 +115,52 @@ footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.9rem; b
 .hero:hover::before, .card:hover::before {
   opacity: 1;
 }
+
+/* Dynamic Cursor-Reactive Color Shifting for All Buttons, Pills, Nav & Cards */
+:root { --hue: 195; }
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--hue), 90%, 52%), hsl(calc(var(--hue) + 55), 85%, 58%)) !important;
+  box-shadow: 0 6px 22px hsla(var(--hue), 90%, 55%, 0.4) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.15s ease !important;
+}
+
+.btn-outline {
+  border-color: hsl(var(--hue), 90%, 60%) !important;
+  color: hsl(var(--hue), 95%, 72%) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease !important;
+}
+
+.btn-outline:hover {
+  background: linear-gradient(135deg, hsl(var(--hue), 90%, 52%), hsl(calc(var(--hue) + 55), 85%, 58%)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 25px hsla(var(--hue), 95%, 60%, 0.5) !important;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+ul.skills li {
+  border-color: hsl(var(--hue), 85%, 58%) !important;
+  color: hsl(var(--hue), 95%, 75%) !important;
+}
+
+ul.skills li:hover {
+  background: hsl(var(--hue), 90%, 55%) !important;
+  color: #070b14 !important;
+  box-shadow: 0 0 18px hsla(var(--hue), 95%, 60%, 0.65) !important;
+}
+
+.card:hover, .hero:hover {
+  border-color: hsl(var(--hue), 90%, 60%) !important;
+  box-shadow: 0 12px 32px hsla(var(--hue), 90%, 55%, 0.25) !important;
+}
+
+nav a:hover, nav a.active {
+  color: hsl(var(--hue), 95%, 68%) !important;
+}
+
+nav a.active::after {
+  background: linear-gradient(90deg, hsl(var(--hue), 95%, 60%), hsl(calc(var(--hue) + 60), 90%, 65%)) !important;
+}
