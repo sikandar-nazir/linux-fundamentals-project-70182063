@@ -4,23 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Sikandar Nazir | Projects</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=14">
   <style>
     .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-top: 22px; }
     .proj-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
     .proj-visual {
-      position: relative; height: 185px; overflow: hidden;
+      position: relative; height: 205px; overflow: hidden;
       border-bottom: 1px solid rgba(56, 189, 248, 0.3);
       display: flex; align-items: center; justify-content: center;
     }
     .proj-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .proj-overlay {
-      position: relative; z-index: 2; text-align: center; padding: 14px 20px;
-      background: rgba(9, 13, 22, 0.55); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+      position: relative; z-index: 2; text-align: center; padding: 16px 24px;
+      background: rgba(9, 13, 22, 0.65); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      transition: transform 0.3s ease;
     }
-    .proj-overlay-title { font-size: 1.25rem; font-weight: 800; color: #f8fafc; letter-spacing: 0.6px; }
-    .proj-overlay-tag { font-size: 0.78rem; font-weight: 700; color: #38bdf8; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .proj-card:hover .proj-overlay { transform: scale(1.04); }
+    .proj-logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .proj-overlay-title { font-size: 1.2rem; font-weight: 800; color: #f8fafc; letter-spacing: 0.6px; }
+    .proj-overlay-tag { font-size: 0.75rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 1px; }
     .proj-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
     .proj-body p { flex: 1; }
   </style>
@@ -41,6 +50,12 @@
         <div class="proj-visual" style="background:linear-gradient(135deg,#090d16,#1e3a8a);">
           <canvas class="art-canvas" data-theme="cloud"></canvas>
           <div class="proj-overlay">
+            <div class="proj-logo" style="border-color:#38bdf8;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                <path d="M12 13v4"/><path d="M9 15h6"/>
+              </svg>
+            </div>
             <div class="proj-overlay-title">AWS EC2 &amp; DOCKER</div>
             <div class="proj-overlay-tag">Hardened Linux Cloud Stack</div>
           </div>
@@ -60,8 +75,15 @@
         <div class="proj-visual" style="background:linear-gradient(135deg,#1e1b4b,#581c87);">
           <canvas class="art-canvas" data-theme="ai"></canvas>
           <div class="proj-overlay">
+            <div class="proj-logo" style="border-color:#e879f9; box-shadow:0 0 18px rgba(232,121,249,0.4);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </div>
             <div class="proj-overlay-title">AI WEFT DIGITAL</div>
-            <div class="proj-overlay-tag">AI Automation &amp; Web Platform</div>
+            <div class="proj-overlay-tag" style="color:#f0abfc;">AI Automation &amp; Web Platform</div>
           </div>
         </div>
         <div class="proj-body">
@@ -79,8 +101,16 @@
         <div class="proj-visual" style="background:linear-gradient(135deg,#042f2e,#0f766e);">
           <canvas class="art-canvas" data-theme="motors"></canvas>
           <div class="proj-overlay">
+            <div class="proj-logo" style="border-color:#2dd4bf; box-shadow:0 0 18px rgba(45,212,191,0.4);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                <circle cx="7" cy="17" r="2"/>
+                <path d="M9 17h6"/>
+                <circle cx="17" cy="17" r="2"/>
+              </svg>
+            </div>
             <div class="proj-overlay-title">MUAAZ MOTORS</div>
-            <div class="proj-overlay-tag">Automotive Inventory Portal</div>
+            <div class="proj-overlay-tag" style="color:#5eead4;">Automotive Inventory Portal</div>
           </div>
         </div>
         <div class="proj-body">
@@ -98,8 +128,15 @@
         <div class="proj-visual" style="background:linear-gradient(135deg,#064e3b,#1e293b);">
           <canvas class="art-canvas" data-theme="sn"></canvas>
           <div class="proj-overlay">
+            <div class="proj-logo" style="border-color:#62d84e; box-shadow:0 0 18px rgba(98,216,78,0.45);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#62d84e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21a9 9 0 1 1 6.36-2.64"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <path d="M12 3v2M21 12h-2M3 12h2M18.36 5.64l-1.41 1.41M5.64 5.64l1.41 1.41"/>
+              </svg>
+            </div>
             <div class="proj-overlay-title">SERVICENOW AIOPS</div>
-            <div class="proj-overlay-tag">Enterprise ITSM &amp; Workflows</div>
+            <div class="proj-overlay-tag" style="color:#86efac;">Enterprise ITSM &amp; Workflows</div>
           </div>
         </div>
         <div class="proj-body">
@@ -115,37 +152,6 @@
     </div>
   </main>
   <footer>&copy; 2026 Muhammad Sikandar Nazir | Hosted on AWS EC2 with Docker</footer>
-  <script src="bg.js?v=11"></script>
-  <script>
-    document.querySelectorAll('.art-canvas').forEach((c) => {
-      const ctx = c.getContext('2d');
-      c.width = 450; c.height = 190;
-      const theme = c.dataset.theme;
-      const color = theme === 'ai' ? '#e879f9' : theme === 'motors' ? '#2dd4bf' : theme === 'sn' ? '#34d399' : '#38bdf8';
-      const nodes = Array.from({length: 22}, () => ({
-        x: Math.random() * c.width, y: Math.random() * c.height,
-        vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9
-      }));
-      function draw() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        nodes.forEach((n, i) => {
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > c.width) n.vx *= -1;
-          if (n.y < 0 || n.y > c.height) n.vy *= -1;
-          ctx.beginPath(); ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = color; ctx.fill();
-          for (let j = i + 1; j < nodes.length; j++) {
-            const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
-            if (d < 95) {
-              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
-              ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 95; ctx.stroke(); ctx.globalAlpha = 1;
-            }
-          }
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
-    });
-  </script>
+  <script src="bg.js?v=14"></script>
 </body>
 </html>
