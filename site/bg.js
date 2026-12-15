@@ -87,3 +87,34 @@ if (footer) {
       }
     }).catch(() => {});
 }
+
+// Live glowing cyber-mesh animation inside project card banners
+document.querySelectorAll('.art-canvas').forEach((c) => {
+  const ctx = c.getContext('2d');
+  c.width = 450; c.height = 205;
+  const theme = c.dataset.theme;
+  const color = theme === 'ai' ? '#e879f9' : theme === 'motors' ? '#2dd4bf' : theme === 'sn' ? '#62d84e' : '#38bdf8';
+  const nodes = Array.from({length: 22}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9
+  }));
+  function drawCardMesh() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    nodes.forEach((n, i) => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > c.width) n.vx *= -1;
+      if (n.y < 0 || n.y > c.height) n.vy *= -1;
+      ctx.beginPath(); ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
+        if (d < 95) {
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 95; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+    });
+    requestAnimationFrame(drawCardMesh);
+  }
+  drawCardMesh();
+});
