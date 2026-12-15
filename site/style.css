@@ -239,3 +239,30 @@ nav a.active::after { display: none !important; }
 .btn:hover::after {
   left: 150%;
 }
+
+/* Sync H1 Headings, Section Accents, and Links with the Live Theme */
+h1 {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    hsl(var(--hue, 195), 95%, 72%) 45%,
+    hsl(calc(var(--hue, 195) + 55), 90%, 68%) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 18px hsla(var(--hue, 195), 90%, 55%, 0.25));
+  transition: filter 0.2s ease;
+}
+
+h2 {
+  border-left-color: hsl(var(--hue, 195), 90%, 60%) !important;
+}
+
+.card a:not(.btn), .proof-box a {
+  color: hsl(var(--hue, 195), 95%, 72%) !important;
+  transition: color 0.2s ease;
+}
+
+.card a:not(.btn):hover, .proof-box a:hover {
+  color: #ffffff !important;
+}
