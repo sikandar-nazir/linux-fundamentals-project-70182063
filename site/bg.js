@@ -1,54 +1,165 @@
-const canvas = document.createElement('canvas');
-canvas.id = 'live-bg';
-Object.assign(canvas.style, {
-  position: 'fixed', top: '0', left: '0', width: '100%', height: '100%',
+let mouse = { x: -9999, y: -9999, hue: 195 };
+
+window.addEventListener('mousemove', (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  mouse.hue = Math.round(((e.clientX / window.innerWidth) * 180 + (e.clientY / window.innerHeight) * 140 + 170) % 360);
+  document.documentElement.style.setProperty('--hue', mouse.hue);
+
+  document.querySelectorAll('.hero, .card').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    el.style.setProperty('--hue', mouse.hue);
+  });
+});
+
+window.addEventListener('mouseleave', () => {
+  mouse.x = -9999;
+  mouse.y = -9999;
+});
+
+// Full-screen visible white/silver constellation mesh that turns vibrant colored near cursor
+const bgCanvas = document.createElement('canvas');
+Object.assign(bgCanvas.style, {
+  position: 'fixed', inset: '0', width: '100%', height: '100%',
   zIndex: '-1', pointerEvents: 'none'
 });
-document.body.prepend(canvas);
-const ctx = canvas.getContext('2d');
-let w, h, particles = [];
-function resize() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
+document.body.prepend(bgCanvas);
+const ctx = bgCanvas.getContext('2d');
 
-for (let i = 0; i < 70; i++) {
+let w, h, particles = [];
+function resizeBg() {
+  w = bgCanvas.width = window.innerWidth;
+  h = bgCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeBg);
+resizeBg();
+
+for (let i = 0; i < 85; i++) {
   particles.push({
-    x: Math.random() * w, y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.65, vy: (Math.random() - 0.5) * 0.65,
-    r: Math.random() * 2 + 1
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.65,
+    vy: (Math.random() - 0.5) * 0.65,
+    r: Math.random() * 1.8 + 1.4
   });
 }
 
-function animate() {
+function animateFullBg() {
   ctx.clearRect(0, 0, w, h);
+
+  // Subtle cursor spotlight
+  if (mouse.x > 0) {
+    const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 380);
+    grad.addColorStop(0, `hsla(${mouse.hue}, 90%, 58%, 0.16)`);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
   for (let i = 0; i < particles.length; i++) {
-    let p = particles[i];
-    p.x += p.vx; p.y += p.vy;
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
     if (p.x < 0 || p.x > w) p.vx *= -1;
     if (p.y < 0 || p.y > h) p.vy *= -1;
+
+    const distMouse = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+    const nearCursor = distMouse < 220;
+
+    // Draw node: crisp white normally, glowing theme color near cursor
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+    ctx.arc(p.x, p.y, nearCursor ? p.r + 1.2 : p.r, 0, Math.PI * 2);
+    ctx.fillStyle = nearCursor ? `hsl(${mouse.hue}, 95%, 68%)` : 'rgba(255, 255, 255, 0.65)';
     ctx.fill();
+
+    // Connect node directly to cursor with bright colored beam
+    if (distMouse < 195) {
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.strokeStyle = `hsla(${mouse.hue}, 95%, 65%, ${(1 - distMouse / 195) * 0.85})`;
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
+
+    // Connect nearby nodes: visible crisp white normally, colored near cursor
     for (let j = i + 1; j < particles.length; j++) {
-      let q = particles[j];
-      let dist = Math.hypot(p.x - q.x, p.y - q.y);
-      if (dist < 135) {
+      const q = particles[j];
+      const dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if (dist < 145) {
+        const alpha = (1 - dist / 145) * (nearCursor ? 0.8 : 0.34);
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
-        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - dist / 135})`;
-        ctx.lineWidth = 0.75;
+        ctx.strokeStyle = nearCursor
+          ? `hsla(${mouse.hue}, 95%, 65%, ${alpha})`
+          : `rgba(255, 255, 255, ${alpha})`;
+        ctx.lineWidth = nearCursor ? 1.2 : 0.85;
         ctx.stroke();
       }
     }
   }
-  requestAnimationFrame(animate);
+  requestAnimationFrame(animateFullBg);
 }
-animate();
+animateFullBg();
+
+// Inside-card constellation lines: crisp white normally, glowing theme color when hovered
+document.querySelectorAll('.hero, .card:not(.proj-card), .art-canvas').forEach((el) => {
+  const isCanvas = el.tagName === 'CANVAS';
+  const c = isCanvas ? el : document.createElement('canvas');
+  if (!isCanvas) {
+    c.className = 'card-canvas';
+    el.prepend(c);
+  }
+  const container = isCanvas ? el.parentElement : el;
+  const cCtx = c.getContext('2d');
+  c.width = 800;
+  c.height = 300;
+  let hovered = false;
+  container.addEventListener('mouseenter', () => { hovered = true; });
+  container.addEventListener('mouseleave', () => { hovered = false; });
+
+  const nodes = Array.from({ length: 24 }, () => ({
+    x: Math.random() * c.width,
+    y: Math.random() * c.height,
+    vx: (Math.random() - 0.5) * 0.7,
+    vy: (Math.random() - 0.5) * 0.7
+  }));
+
+  function drawCardWeb() {
+    cCtx.clearRect(0, 0, c.width, c.height);
+    nodes.forEach((n, i) => {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > c.width) n.vx *= -1;
+      if (n.y < 0 || n.y > c.height) n.vy *= -1;
+
+      cCtx.beginPath();
+      cCtx.arc(n.x, n.y, hovered ? 2.6 : 1.8, 0, Math.PI * 2);
+      cCtx.fillStyle = hovered ? `hsl(${mouse.hue}, 95%, 68%)` : 'rgba(255, 255, 255, 0.55)';
+      cCtx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
+        if (d < 125) {
+          const a = (1 - d / 125) * (hovered ? 0.75 : 0.28);
+          cCtx.beginPath();
+          cCtx.moveTo(n.x, n.y);
+          cCtx.lineTo(nodes[j].x, nodes[j].y);
+          cCtx.strokeStyle = hovered
+            ? `hsla(${mouse.hue}, 95%, 65%, ${a})`
+            : `rgba(255, 255, 255, ${a})`;
+          cCtx.lineWidth = hovered ? 1.15 : 0.75;
+          cCtx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(drawCardWeb);
+  }
+  drawCardWeb();
+});
 
 // Typing animation for hero role text
 const roles = [
@@ -87,144 +198,3 @@ if (footer) {
       }
     }).catch(() => {});
 }
-
-// Live glowing cyber-mesh animation inside project card banners
-document.querySelectorAll('.art-canvas').forEach((c) => {
-  const ctx = c.getContext('2d');
-  c.width = 450; c.height = 205;
-  const theme = c.dataset.theme;
-  const color = theme === 'ai' ? '#e879f9' : theme === 'motors' ? '#2dd4bf' : theme === 'sn' ? '#62d84e' : '#38bdf8';
-  const nodes = Array.from({length: 22}, () => ({
-    x: Math.random() * c.width, y: Math.random() * c.height,
-    vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9
-  }));
-  function drawCardMesh() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    nodes.forEach((n, i) => {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > c.width) n.vx *= -1;
-      if (n.y < 0 || n.y > c.height) n.vy *= -1;
-      ctx.beginPath(); ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
-      for (let j = i + 1; j < nodes.length; j++) {
-        const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
-        if (d < 95) {
-          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 95; ctx.stroke(); ctx.globalAlpha = 1;
-        }
-      }
-    });
-    requestAnimationFrame(drawCardMesh);
-  }
-  drawCardMesh();
-});
-
-// Auto-inject glowing cyber-mesh into .hero and .card boxes on Home, Experience, and Contact
-document.querySelectorAll('.hero, .card:not(.proj-card)').forEach((box, idx) => {
-  const c = document.createElement('canvas');
-  c.className = 'card-canvas';
-  box.prepend(c);
-  const ctx = c.getContext('2d');
-  c.width = 800; c.height = 300;
-  const palette = ['#38bdf8', '#a855f7', '#2dd4bf', '#62d84e'];
-  const color = palette[idx % palette.length];
-  const nodes = Array.from({length: 24}, () => ({
-    x: Math.random() * c.width, y: Math.random() * c.height,
-    vx: (Math.random() - 0.5) * 0.75, vy: (Math.random() - 0.5) * 0.75
-  }));
-  function drawBoxMesh() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    nodes.forEach((n, i) => {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > c.width) n.vx *= -1;
-      if (n.y < 0 || n.y > c.height) n.vy *= -1;
-      ctx.beginPath(); ctx.arc(n.x, n.y, 2.3, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
-      for (let j = i + 1; j < nodes.length; j++) {
-        const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
-        if (d < 120) {
-          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 120; ctx.stroke(); ctx.globalAlpha = 1;
-        }
-      }
-    });
-    requestAnimationFrame(drawBoxMesh);
-  }
-  drawBoxMesh();
-});
-
-// Cursor-reactive color-shifting spotlight & magnetic particle connections
-let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, hue: 195 };
-const cursorGlow = document.createElement('div');
-Object.assign(cursorGlow.style, {
-  position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '-1',
-  transition: 'background 0.12s ease-out'
-});
-document.body.prepend(cursorGlow);
-
-window.addEventListener('mousemove', (e) => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-  mouse.hue = Math.round(((e.clientX / window.innerWidth) * 160 + (e.clientY / window.innerHeight) * 120 + 170) % 360);
-
-  // Full-screen dynamic color-shifting aurora following cursor
-  cursorGlow.style.background = `radial-gradient(600px circle at ${mouse.x}px ${mouse.y}px, hsla(${mouse.hue}, 90%, 58%, 0.22), transparent 65%)`;
-
-  // Per-card local spotlight & dynamic color shift
-  document.querySelectorAll('.hero, .card').forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    el.style.setProperty('--hue', mouse.hue);
-  });
-});
-
-// Overlay interactive cursor-connected nodes that shift color as cursor moves
-const curCanvas = document.createElement('canvas');
-Object.assign(curCanvas.style, {
-  position: 'fixed', inset: '0', width: '100%', height: '100%',
-  pointerEvents: 'none', zIndex: '-1'
-});
-document.body.prepend(curCanvas);
-const cCtx = curCanvas.getContext('2d');
-function resizeCur() { curCanvas.width = window.innerWidth; curCanvas.height = window.innerHeight; }
-window.addEventListener('resize', resizeCur);
-resizeCur();
-
-const cNodes = Array.from({ length: 45 }, () => ({
-  x: Math.random() * curCanvas.width,
-  y: Math.random() * curCanvas.height,
-  vx: (Math.random() - 0.5) * 0.7,
-  vy: (Math.random() - 0.5) * 0.7
-}));
-
-function animateCursorWeb() {
-  cCtx.clearRect(0, 0, curCanvas.width, curCanvas.height);
-  const col = `hsl(${mouse.hue}, 95%, 65%)`;
-  cNodes.forEach((n) => {
-    n.x += n.vx; n.y += n.vy;
-    if (n.x < 0 || n.x > curCanvas.width) n.vx *= -1;
-    if (n.y < 0 || n.y > curCanvas.height) n.vy *= -1;
-    const dist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-    if (dist < 185) {
-      cCtx.beginPath();
-      cCtx.moveTo(n.x, n.y);
-      cCtx.lineTo(mouse.x, mouse.y);
-      cCtx.strokeStyle = `hsla(${mouse.hue}, 95%, 65%, ${1 - dist / 185})`;
-      cCtx.lineWidth = 1.2;
-      cCtx.stroke();
-
-      cCtx.beginPath();
-      cCtx.arc(n.x, n.y, 3, 0, Math.PI * 2);
-      cCtx.fillStyle = col;
-      cCtx.fill();
-    }
-  });
-  requestAnimationFrame(animateCursorWeb);
-}
-animateCursorWeb();
-
-window.addEventListener('mousemove', (e) => {
-  const globalHue = Math.round(((e.clientX / window.innerWidth) * 180 + (e.clientY / window.innerHeight) * 140 + 170) % 360);
-  document.documentElement.style.setProperty('--hue', globalHue);
-});
