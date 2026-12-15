@@ -4,20 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Sikandar Nazir | Projects</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <style>
-    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 22px; margin-top: 20px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-top: 22px; }
     .proj-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-    .proj-banner {
-      height: 155px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 20px; border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    .proj-visual {
+      position: relative; height: 185px; overflow: hidden;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex; align-items: center; justify-content: center;
     }
-    .b-aws { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
-    .b-ai { background: linear-gradient(135deg, #1e1b4b, #581c87); }
-    .b-motors { background: linear-gradient(135deg, #090d16, #0f766e); }
-    .b-sn { background: linear-gradient(135deg, #064e3b, #1e293b); }
-    .proj-banner-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.5px; color: #f8fafc; margin-bottom: 6px; }
-    .proj-banner-sub { font-size: 0.85rem; font-weight: 600; color: #7dd3fc; background: rgba(15,23,42,0.55); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.3); }
+    .proj-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .proj-overlay {
+      position: relative; z-index: 2; text-align: center; padding: 14px 20px;
+      background: rgba(9, 13, 22, 0.55); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+    }
+    .proj-overlay-title { font-size: 1.25rem; font-weight: 800; color: #f8fafc; letter-spacing: 0.6px; }
+    .proj-overlay-tag { font-size: 0.78rem; font-weight: 700; color: #38bdf8; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
     .proj-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
     .proj-body p { flex: 1; }
   </style>
@@ -35,9 +38,12 @@
 
     <div class="proj-grid">
       <div class="card proj-card">
-        <div class="proj-banner b-aws">
-          <div class="proj-banner-title">AWS EC2 &bull; DOCKER &bull; LINUX</div>
-          <div class="proj-banner-sub">nginx:alpine &bull; UFW &bull; Cron Automation</div>
+        <div class="proj-visual" style="background:linear-gradient(135deg,#090d16,#1e3a8a);">
+          <canvas class="art-canvas" data-theme="cloud"></canvas>
+          <div class="proj-overlay">
+            <div class="proj-overlay-title">AWS EC2 &amp; DOCKER</div>
+            <div class="proj-overlay-tag">Hardened Linux Cloud Stack</div>
+          </div>
         </div>
         <div class="proj-body">
           <h3>1. Hardened Cloud Portfolio on AWS EC2</h3>
@@ -45,60 +51,101 @@
           <p>Containerized a multi-page portfolio inside an Alpine Nginx Docker image on AWS EC2. Hardened SSH and UFW firewall rules, audited with Lynis, and automated health checks and nightly tar.gz backups via Bash and cron.</p>
           <div class="proof-box">
             <a href="index.html">Live Site &rarr;</a> &nbsp;|&nbsp;
-            <a href="https://github.com" target="_blank">GitHub Repo &rarr;</a>
+            <a href="https://github.com/sikandar-nazir/linux-fundamentals-project-70182063" target="_blank">GitHub Repo &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card proj-card">
-        <div class="proj-banner b-ai">
-          <div class="proj-banner-title">AI WEFT DIGITAL</div>
-          <div class="proj-banner-sub">AI Automation &bull; Full-Stack Web &bull; UI/UX</div>
+        <div class="proj-visual" style="background:linear-gradient(135deg,#1e1b4b,#581c87);">
+          <canvas class="art-canvas" data-theme="ai"></canvas>
+          <div class="proj-overlay">
+            <div class="proj-overlay-title">AI WEFT DIGITAL</div>
+            <div class="proj-overlay-tag">AI Automation &amp; Web Platform</div>
+          </div>
         </div>
         <div class="proj-body">
           <h3>2. Ai Weft Digital — AI Solutions Platform</h3>
           <div class="role-meta">Full-Stack Web &bull; AI Automation &bull; UI/UX</div>
           <p>Designed and launched a modern digital agency platform showcasing AI-powered automation workflows, responsive frontend architecture, and client lead-generation funnels.</p>
           <div class="proof-box">
-            <a href="https://www.linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">LinkedIn Proof &rarr;</a> &nbsp;|&nbsp;
-            <a href="https://github.com" target="_blank">GitHub Profile &rarr;</a>
+            <a href="https://https://linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">LinkedIn Proof &rarr;</a> &nbsp;|&nbsp;
+            <a href="https://github.com/sikandar-nazir" target="_blank">GitHub Profile &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card proj-card">
-        <div class="proj-banner b-motors">
-          <div class="proj-banner-title">MUAAZ MOTORS</div>
-          <div class="proj-banner-sub">Responsive Automotive Inventory Portal</div>
+        <div class="proj-visual" style="background:linear-gradient(135deg,#042f2e,#0f766e);">
+          <canvas class="art-canvas" data-theme="motors"></canvas>
+          <div class="proj-overlay">
+            <div class="proj-overlay-title">MUAAZ MOTORS</div>
+            <div class="proj-overlay-tag">Automotive Inventory Portal</div>
+          </div>
         </div>
         <div class="proj-body">
           <h3>3. Muaaz Motors — Automotive Web Portal</h3>
           <div class="role-meta">HTML5 &bull; CSS3 &bull; JavaScript &bull; Bootstrap</div>
           <p>Built a responsive commercial automotive web portal featuring structured vehicle listings, modern UI cards, and mobile-first navigation.</p>
           <div class="proof-box">
-            <a href="https://www.linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">LinkedIn Proof &rarr;</a> &nbsp;|&nbsp;
-            <a href="https://github.com" target="_blank">GitHub Profile &rarr;</a>
+            <a href="https://https://linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">LinkedIn Proof &rarr;</a> &nbsp;|&nbsp;
+            <a href="https://github.com/sikandar-nazir" target="_blank">GitHub Profile &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card proj-card">
-        <div class="proj-banner b-sn">
-          <div class="proj-banner-title">SERVICENOW ITSM &amp; AIOPS</div>
-          <div class="proj-banner-sub">ITOM &bull; ITAM &bull; CSDM &bull; REST APIs</div>
+        <div class="proj-visual" style="background:linear-gradient(135deg,#064e3b,#1e293b);">
+          <canvas class="art-canvas" data-theme="sn"></canvas>
+          <div class="proj-overlay">
+            <div class="proj-overlay-title">SERVICENOW AIOPS</div>
+            <div class="proj-overlay-tag">Enterprise ITSM &amp; Workflows</div>
+          </div>
         </div>
         <div class="proj-body">
           <h3>4. ServiceNow ITSM &amp; AIOps Automation</h3>
           <div class="role-meta">ServiceNow &bull; ITSM &bull; ITOM &bull; CSDM &bull; REST APIs</div>
           <p>Configured automated incident routing, CMDB/CSDM service mapping, and REST API integrations during internship at RIZIVIZ International Impex.</p>
           <div class="proof-box">
-            <a href="https://www.linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">Verified on LinkedIn &rarr;</a>
+            <a href="https://https://linkedin.com/in/muhammad-sikandar-nazir-00216b294/" target="_blank">Verified on LinkedIn &rarr;</a> &nbsp;|&nbsp;
+            <a href="https://github.com/sikandar-nazir" target="_blank">GitHub Profile &rarr;</a>
           </div>
         </div>
       </div>
     </div>
   </main>
   <footer>&copy; 2026 Muhammad Sikandar Nazir | Hosted on AWS EC2 with Docker</footer>
-  <script src="bg.js?v=10"></script>
+  <script src="bg.js?v=11"></script>
+  <script>
+    document.querySelectorAll('.art-canvas').forEach((c) => {
+      const ctx = c.getContext('2d');
+      c.width = 450; c.height = 190;
+      const theme = c.dataset.theme;
+      const color = theme === 'ai' ? '#e879f9' : theme === 'motors' ? '#2dd4bf' : theme === 'sn' ? '#34d399' : '#38bdf8';
+      const nodes = Array.from({length: 22}, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        nodes.forEach((n, i) => {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > c.width) n.vx *= -1;
+          if (n.y < 0 || n.y > c.height) n.vy *= -1;
+          ctx.beginPath(); ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = color; ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const d = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
+            if (d < 95) {
+              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = color; ctx.globalAlpha = 1 - d / 95; ctx.stroke(); ctx.globalAlpha = 1;
+            }
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    });
+  </script>
 </body>
 </html>
