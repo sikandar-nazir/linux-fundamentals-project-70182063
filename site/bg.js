@@ -198,3 +198,14 @@ if (footer) {
       }
     }).catch(() => {});
 }
+
+// Mobile touch support for live color-shifting aurora & constellation lines
+window.addEventListener('touchmove', (e) => {
+  if (e.touches && e.touches.length > 0) {
+    const t = e.touches[0];
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    mouse.hue = Math.round(((t.clientX / window.innerWidth) * 180 + (t.clientY / window.innerHeight) * 140 + 170) % 360);
+    document.documentElement.style.setProperty('--hue', mouse.hue);
+  }
+}, { passive: true });
