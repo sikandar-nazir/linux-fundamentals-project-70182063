@@ -96,3 +96,22 @@ footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.9rem; b
 .hero > *:not(.card-canvas), .card > *:not(.card-canvas) {
   position: relative; z-index: 1;
 }
+
+/* Cursor-reactive glowing spotlight & card border highlight */
+.hero::before, .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    hsla(var(--hue, 195), 95%, 62%, 0.24),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero:hover::before, .card:hover::before {
+  opacity: 1;
+}

@@ -152,3 +152,74 @@ document.querySelectorAll('.hero, .card:not(.proj-card)').forEach((box, idx) => 
   }
   drawBoxMesh();
 });
+
+// Cursor-reactive color-shifting spotlight & magnetic particle connections
+let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, hue: 195 };
+const cursorGlow = document.createElement('div');
+Object.assign(cursorGlow.style, {
+  position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '-1',
+  transition: 'background 0.12s ease-out'
+});
+document.body.prepend(cursorGlow);
+
+window.addEventListener('mousemove', (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  mouse.hue = Math.round(((e.clientX / window.innerWidth) * 160 + (e.clientY / window.innerHeight) * 120 + 170) % 360);
+
+  // Full-screen dynamic color-shifting aurora following cursor
+  cursorGlow.style.background = `radial-gradient(600px circle at ${mouse.x}px ${mouse.y}px, hsla(${mouse.hue}, 90%, 58%, 0.22), transparent 65%)`;
+
+  // Per-card local spotlight & dynamic color shift
+  document.querySelectorAll('.hero, .card').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    el.style.setProperty('--hue', mouse.hue);
+  });
+});
+
+// Overlay interactive cursor-connected nodes that shift color as cursor moves
+const curCanvas = document.createElement('canvas');
+Object.assign(curCanvas.style, {
+  position: 'fixed', inset: '0', width: '100%', height: '100%',
+  pointerEvents: 'none', zIndex: '-1'
+});
+document.body.prepend(curCanvas);
+const cCtx = curCanvas.getContext('2d');
+function resizeCur() { curCanvas.width = window.innerWidth; curCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCur);
+resizeCur();
+
+const cNodes = Array.from({ length: 45 }, () => ({
+  x: Math.random() * curCanvas.width,
+  y: Math.random() * curCanvas.height,
+  vx: (Math.random() - 0.5) * 0.7,
+  vy: (Math.random() - 0.5) * 0.7
+}));
+
+function animateCursorWeb() {
+  cCtx.clearRect(0, 0, curCanvas.width, curCanvas.height);
+  const col = `hsl(${mouse.hue}, 95%, 65%)`;
+  cNodes.forEach((n) => {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > curCanvas.width) n.vx *= -1;
+    if (n.y < 0 || n.y > curCanvas.height) n.vy *= -1;
+    const dist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+    if (dist < 185) {
+      cCtx.beginPath();
+      cCtx.moveTo(n.x, n.y);
+      cCtx.lineTo(mouse.x, mouse.y);
+      cCtx.strokeStyle = `hsla(${mouse.hue}, 95%, 65%, ${1 - dist / 185})`;
+      cCtx.lineWidth = 1.2;
+      cCtx.stroke();
+
+      cCtx.beginPath();
+      cCtx.arc(n.x, n.y, 3, 0, Math.PI * 2);
+      cCtx.fillStyle = col;
+      cCtx.fill();
+    }
+  });
+  requestAnimationFrame(animateCursorWeb);
+}
+animateCursorWeb();
