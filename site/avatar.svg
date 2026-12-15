@@ -1,0 +1,6 @@
+<svg xmlns="http://w3.org" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#1e293b"/>
+  <circle cx="60" cy="45" r="22" fill="#38bdf8"/>
+  <path d="M25 105 C25 78, 95 78, 95 105" fill="#38bdf8"/>
+  <text x="60" y="51" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">SN</text>
+</svg>
