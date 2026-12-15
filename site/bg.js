@@ -14,10 +14,10 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < 70; i++) {
   particles.push({
     x: Math.random() * w, y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+    vx: (Math.random() - 0.5) * 0.65, vy: (Math.random() - 0.5) * 0.65,
     r: Math.random() * 2 + 1
   });
 }
@@ -31,17 +31,17 @@ function animate() {
     if (p.y < 0 || p.y > h) p.vy *= -1;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
     ctx.fill();
     for (let j = i + 1; j < particles.length; j++) {
       let q = particles[j];
       let dist = Math.hypot(p.x - q.x, p.y - q.y);
-      if (dist < 130) {
+      if (dist < 135) {
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
-        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - dist / 130})`;
-        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - dist / 135})`;
+        ctx.lineWidth = 0.75;
         ctx.stroke();
       }
     }

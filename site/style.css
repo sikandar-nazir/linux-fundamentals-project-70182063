@@ -8,7 +8,7 @@ body {
 }
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(10, 15, 28, 0.8);
+  background: rgba(10, 15, 28, 0.82);
   backdrop-filter: blur(14px);
   padding: 18px 20px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
@@ -21,7 +21,7 @@ nav a.active::after {
   background: linear-gradient(90deg, #38bdf8, #a855f7);
 }
 main {
-  max-width: 940px; width: 100%; margin: 45px auto; padding: 0 22px; flex: 1;
+  max-width: 950px; width: 100%; margin: 45px auto; padding: 0 22px; flex: 1;
   animation: fadeUp 0.75s ease-out;
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -59,7 +59,13 @@ h2 {
   border-left: 4px solid #38bdf8; padding-left: 12px;
 }
 p { color: #cbd5e1; margin-bottom: 14px; line-height: 1.65; }
-.role-meta { color: #94a3b8; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.role-meta { color: #38bdf8; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.proof-box {
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.15);
+  font-size: 0.9rem; color: #94a3b8;
+}
+.proof-box a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+.proof-box a:hover { text-decoration: underline; }
 .btn-group { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
 .btn { padding: 11px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: 0.25s; }
 .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; box-shadow: 0 6px 20px rgba(56,189,248,0.3); }
@@ -72,7 +78,7 @@ p { color: #cbd5e1; margin-bottom: 14px; line-height: 1.65; }
   transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 12px 30px rgba(56, 189, 248, 0.18); }
-.card h3 { color: #38bdf8; margin-bottom: 6px; font-size: 1.18rem; }
+.card h3 { color: #f8fafc; margin-bottom: 6px; font-size: 1.2rem; }
 ul.skills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin-top: 12px; }
 ul.skills li {
   background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.45);
