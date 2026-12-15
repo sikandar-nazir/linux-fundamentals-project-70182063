@@ -1,0 +1,5 @@
+.git
+*.pem
+.env
+*.log
+scripts/
