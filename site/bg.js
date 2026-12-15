@@ -49,3 +49,41 @@ function animate() {
   requestAnimationFrame(animate);
 }
 animate();
+
+// Typing animation for hero role text
+const roles = [
+  "BS Robotics & AI Student @ UOL",
+  "ServiceNow Admin & Developer Intern",
+  "Linux, Docker & AWS Cloud Enthusiast"
+];
+const typeEl = document.getElementById("typed-role");
+if (typeEl) {
+  let rIdx = 0, cIdx = 0, deleting = false;
+  function typeLoop() {
+    const current = roles[rIdx];
+    typeEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
+    if (!deleting && cIdx === current.length) {
+      deleting = true; setTimeout(typeLoop, 1600);
+    } else if (deleting && cIdx === 0) {
+      deleting = false; rIdx = (rIdx + 1) % roles.length; setTimeout(typeLoop, 400);
+    } else {
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+  }
+  typeLoop();
+}
+
+// Live /health.txt status indicator in footer
+const footer = document.querySelector("footer");
+if (footer) {
+  fetch("health.txt")
+    .then(res => res.ok ? res.text() : Promise.reject())
+    .then(txt => {
+      if (txt.trim() === "OK") {
+        const pill = document.createElement("div");
+        pill.style.cssText = "margin-top:8px;font-size:0.82rem;color:#34d399;font-weight:600;";
+        pill.innerHTML = "&#9679; Container Health: OK (nginx:alpine)";
+        footer.appendChild(pill);
+      }
+    }).catch(() => {});
+}
